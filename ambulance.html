@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ambulance Service</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+background: linear-gradient(-45deg,#8e0e00,#1f1c18,#b31217,#ff416c);
+background-size:400% 400%;
+animation: gradientBG 8s ease infinite;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.icon{
+font-size:60px;
+animation: float 2s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-15px);}
+}
+
+.container{
+margin:50px auto;
+width:90%;
+max-width:700px;
+padding:30px;
+background:rgba(0,0,0,0.4);
+border-radius:25px;
+box-shadow:0 0 30px #ff4b2b;
+backdrop-filter:blur(10px);
+animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+button{
+padding:14px 30px;
+margin:15px;
+border:none;
+border-radius:30px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.4s;
+}
+
+.call-btn{
+background:linear-gradient(45deg,#ff416c,#ff4b2b);
+color:white;
+box-shadow:0 0 15px #ff4b2b;
+}
+
+.call-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #ff4b2b;
+}
+
+.back-btn{
+background:white;
+color:#b31217;
+}
+
+.back-btn:hover{
+background:#b31217;
+color:white;
+transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="icon">🚑</div>
+
+<h2>Ambulance Service</h2>
+
+<p>
+Ambulance services provide emergency medical care
+and transport patients safely to hospitals.
+They play a critical role in saving lives.
+</p>
+
+<h3>
+ஆம்புலன்ஸ் சேவை – உயிர்காக்கும் வீரர்கள்  
+(Ambulance – Lifesavers)
+</h3>
+
+<button class="call-btn" onclick="makeCall('108')">📞 Call 108</button>
+<br>
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+</div>
+
+<script>
+function makeCall(number){
+if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+window.location.href="tel:"+number;
+}else{
+alert("Call Ambulance: "+number);
+}
+}
+
+function goBack(){
+window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

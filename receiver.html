@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blood Receiver - Available Donors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+min-height:100vh;
+font-family:'Segoe UI', sans-serif;
+color:white;
+text-align:center;
+overflow-x:hidden;
+
+background: linear-gradient(-45deg, #0b0c42, #8b0000, #ff0000, #0b0c42);
+background-size: 400% 400%;
+animation: bgMove 8s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+padding:40px 20px;
+}
+
+h2{
+margin-bottom:10px;
+}
+
+.tagline{
+font-size:14px;
+opacity:0.9;
+margin-bottom:20px;
+line-height:1.6;
+}
+
+.stats{
+margin-bottom:15px;
+font-weight:bold;
+color:#ffcccc;
+}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+width:250px;
+outline:none;
+margin-bottom:20px;
+text-align:center;
+}
+
+.card{
+background:rgba(255,255,255,0.12);
+margin:15px auto;
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px rgba(0,0,0,0.6);
+width:90%;
+max-width:400px;
+animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.card h3{
+margin:5px 0;
+color:#ffcccc;
+}
+
+button{
+padding:8px 18px;
+margin:8px;
+border:none;
+border-radius:20px;
+background:linear-gradient(45deg,#ff0000,#ff4d4d);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.removeBtn{
+background:#444;
+}
+
+.backBtn{
+margin-top:30px;
+background:white;
+color:#0b0c42;
+}
+
+footer{
+margin-top:40px;
+font-size:12px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🩸 Available Donors | கிடைக்கும் தானதாரர்கள்</h2>
+
+<div class="tagline">
+“ஒரு அழைப்பு… ஒரு உயிர்.” ❤️<br>
+“One call can save a life.”
+</div>
+
+<div class="stats">
+Total Donors: <span id="totalCount">0</span>
+</div>
+
+<input type="text" id="search" placeholder="Search by Blood Group (Ex: A+)" onkeyup="filterDonors()">
+
+<div id="donorList"></div>
+
+<button class="backBtn" onclick="goBack()">⬅ Back to Dashboard</button>
+
+<footer>
+Connecting Hearts ❤️ Saving Lives | ResQ Hub
+</footer>
+
+</div>
+
+<script>
+
+let donors = JSON.parse(localStorage.getItem("donors")) || [];
+let list = document.getElementById("donorList");
+let totalCount = document.getElementById("totalCount");
+
+totalCount.innerText = donors.length;
+
+function displayDonors(filtered){
+list.innerHTML = "";
+
+if(filtered.length === 0){
+list.innerHTML = `
+<div class="card">
+<p>இரத்த தானதாரர் கிடைக்கவில்லை.</p>
+<p>No matching donors found.</p>
+</div>
+`;
+return;
+}
+
+filtered.forEach((d,index)=>{
+list.innerHTML += `
+<div class="card">
+<h3>${d.name}</h3>
+<p><strong>Blood Group:</strong> ${d.blood}</p>
+<p><strong>Phone:</strong> ${d.phone}</p>
+<button onclick="makeCall('${d.phone}')">📞 Call</button>
+<button class="removeBtn" onclick="removeDonor(${index})">🗑 Remove</button>
+</div>
+`;
+});
+}
+
+displayDonors(donors);
+
+function filterDonors(){
+let searchValue = document.getElementById("search").value.toUpperCase();
+let filtered = donors.filter(d => d.blood.toUpperCase().includes(searchValue));
+displayDonors(filtered);
+}
+
+function makeCall(number){
+if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+window.location.href="tel:"+number;
+}else{
+alert("Call Donor: " + number);
+}
+}
+
+function removeDonor(index){
+if(confirm("Are you sure? / நீக்க விரும்புகிறீர்களா?")){
+donors.splice(index,1);
+localStorage.setItem("donors",JSON.stringify(donors));
+totalCount.innerText = donors.length;
+displayDonors(donors);
+}
+}
+
+function goBack(){
+window.location.href="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

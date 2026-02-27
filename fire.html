@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fire & Rescue Service</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* Animated Fire Background */
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(-45deg,#0b0c42,#8b0000,#ff0000,#ff7300);
+background-size:400% 400%;
+animation: gradientBG 8s ease infinite;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating Fire Emoji */
+.fire{
+font-size:60px;
+animation: float 2s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-15px);}
+}
+
+/* Glass Container */
+.container{
+margin:50px auto;
+width:90%;
+max-width:700px;
+padding:30px;
+background:rgba(0,0,0,0.4);
+border-radius:25px;
+box-shadow:0 0 30px red;
+backdrop-filter:blur(10px);
+animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+font-size:28px;
+letter-spacing:1px;
+}
+
+p{
+font-size:16px;
+line-height:1.6;
+margin-top:15px;
+}
+
+h3{
+color:yellow;
+margin-top:20px;
+}
+
+/* Modern Buttons */
+button{
+padding:14px 30px;
+margin:15px;
+border:none;
+border-radius:30px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.4s;
+}
+
+.call-btn{
+background:linear-gradient(45deg,#ff0000,#ff7300);
+color:white;
+box-shadow:0 0 15px red;
+}
+
+.call-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px orange;
+}
+
+.back-btn{
+background:white;
+color:#0b0c42;
+}
+
+.back-btn:hover{
+background:#0b0c42;
+color:white;
+transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="fire">🔥</div>
+
+<h2>Fire & Rescue Service</h2>
+
+<p>
+The Fire and Rescue Service responds to fire accidents, natural disasters,
+and rescue operations. Firefighters risk their lives to save people and protect
+property. They are trained to handle emergency situations with courage and dedication.
+</p>
+
+<h3>
+தீயணைப்பு துறை மக்கள் பாதுகாப்பின் காவலன்  
+(Fire Service – Protector of the People)
+</h3>
+
+<button class="call-btn" onclick="makeCall('101')">📞 Call 101</button>
+
+<br>
+
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+</div>
+
+<script>
+function makeCall(number){
+if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+window.location.href="tel:"+number;
+}else{
+alert("Call Fire Service: "+number);
+}
+}
+
+function goBack(){
+window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

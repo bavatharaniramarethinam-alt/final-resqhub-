@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blood Donor Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial, sans-serif;
+overflow:hidden;
+color:white;
+
+/* Police + Emergency moving background */
+background: linear-gradient(270deg, #0b0c42, #ff0000, #0b0c42);
+background-size: 600% 600%;
+animation: bgMove 6s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Glass Card */
+.container{
+background:rgba(255,255,255,0.1);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+box-shadow:0 0 40px rgba(0,0,0,0.6);
+text-align:center;
+width:90%;
+max-width:420px;
+}
+
+/* Emotional Heading */
+h2{
+margin-bottom:10px;
+animation: blink 1.5s infinite;
+}
+
+@keyframes blink{
+0%,100%{color:white;}
+50%{color:#ffcccc;}
+}
+
+p{
+font-size:14px;
+opacity:0.9;
+margin-bottom:20px;
+}
+
+/* Input fields */
+input{
+display:block;
+margin:12px auto;
+padding:12px;
+width:260px;
+border-radius:15px;
+border:none;
+outline:none;
+font-size:14px;
+}
+
+/* Buttons */
+button{
+padding:12px 25px;
+margin:12px;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,#ff0000,#ff4d4d);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(255,0,0,0.4);
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 8px 20px rgba(255,0,0,0.7);
+}
+
+/* Heart floating */
+.heart{
+position:absolute;
+font-size:30px;
+animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🩸 Be a Lifesaver | உயிர் காப்பவராகுங்கள்</h2>
+
+<p>
+"ஒரு துளி இரத்தம்... ஒரு உயிரை காப்பாற்றலாம்."<br>
+"One unit of blood can save a precious life."
+</p>
+
+<input type="text" id="name" placeholder="Your Name / உங்கள் பெயர்">
+<input type="text" id="blood" placeholder="Blood Group / இரத்த வகை (A+, O-, etc)">
+<input type="tel" id="phone" placeholder="Phone Number / தொலைபேசி எண்">
+
+<button onclick="saveDonor()">❤️ Register & Save Lives</button>
+<br>
+<button onclick="goBack()">⬅ Back</button>
+
+</div>
+
+
+<script>
+
+function saveDonor(){
+
+const name=document.getElementById("name").value;
+const blood=document.getElementById("blood").value;
+const phone=document.getElementById("phone").value;
+
+if(name==="" || blood==="" || phone===""){
+alert("Please fill all fields / அனைத்து விவரங்களையும் நிரப்பவும்");
+return;
+}
+
+const donor={name,blood,phone};
+
+let donors=JSON.parse(localStorage.getItem("donors")) || [];
+donors.push(donor);
+
+localStorage.setItem("donors",JSON.stringify(donors));
+
+alert("Thank you for being a lifesaver! ❤️\nஉங்கள் பதிவு வெற்றிகரமாக சேமிக்கப்பட்டது!");
+
+document.getElementById("name").value="";
+document.getElementById("blood").value="";
+document.getElementById("phone").value="";
+}
+
+function goBack(){
+window.location.href="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

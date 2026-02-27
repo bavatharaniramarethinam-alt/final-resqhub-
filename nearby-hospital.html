@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nearby Hospitals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial, sans-serif;
+overflow:hidden;
+color:white;
+
+/* Police Light Moving Background */
+background: linear-gradient(270deg, #001f4d, #ff0000, #001f4d);
+background-size: 600% 600%;
+animation: policeBG 6s ease infinite;
+}
+
+@keyframes policeBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Glass Card */
+.container{
+background:rgba(255,255,255,0.1);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(0,0,0,0.6);
+text-align:center;
+width:90%;
+max-width:400px;
+}
+
+/* Blinking Title */
+@keyframes blink{
+0%,100%{color:white;}
+50%{color:#ff4d4d;}
+}
+
+h2{
+animation:blink 1s infinite;
+}
+
+/* Buttons */
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff0000,#ff4d4d);
+color:white;
+font-size:16px;
+margin:15px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(255,0,0,0.4);
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 8px 20px rgba(255,0,0,0.7);
+}
+
+/* Moving Ambulance */
+.ambulance{
+position:absolute;
+bottom:20px;
+left:-200px;
+font-size:40px;
+animation:drive 8s linear infinite;
+}
+
+@keyframes drive{
+0%{left:-200px;}
+100%{left:110%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🚨 Find Nearby Hospitals 🚨</h2>
+
+<button onclick="findHospital()">Show Nearby Hospitals</button>
+<br>
+<button onclick="back()">Back</button>
+</div>
+
+<div class="ambulance">🚑</div>
+
+<script>
+
+function findHospital(){
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+let url="https://www.google.com/maps/search/hospitals/@"+
+lat+","+lon+",15z";
+
+window.open(url,"_blank");
+
+});
+}else{
+alert("Location not supported");
+}
+}
+
+function back(){
+window.location.href="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>
